@@ -1,0 +1,12 @@
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.csproj.AssemblyReference.cache
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.AssemblyInfoInputs.cache
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.AssemblyInfo.cs
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.csproj.CoreCompileInputs.cache
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.sourcelink.json
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\bin\Debug\net48\Multiplayer.dll
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\bin\Debug\net48\Multiplayer.pdb
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.dll
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multiplayer.pdb
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\bin\Debug\net48\Newtonsoft.Json.dll
+C:\Users\K2\Documents\All K2's Stuff\Cursed Words Stuff\Cursed Words Mods\CW Multiplayer\src\obj\Debug\net48\Multipla.80A3DD95.Up2Date
