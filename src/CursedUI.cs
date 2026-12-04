@@ -37,6 +37,7 @@ public static class CursedUI
     public static GameObject inputFieldPlaceholderObj = new GameObject("Placeholder", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
     public static GameObject joinLobbyButtonObj = new GameObject("Join Lobby Button", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button) });
     public static GameObject backButtonObj = new GameObject("Back Button", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button) });
+    public static GameObject startGameButtonObj = new GameObject("Start Game Button", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button) });
 
     public static GameObject waitingTextObj = new GameObject("Waiting Text", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
     public static GameObject menuButtonCoverObj = new GameObject("Menu Cover", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(Image) });
@@ -49,6 +50,7 @@ public static class CursedUI
     public static GameObject lobbyButtonTextObj = new GameObject("Lobby Text", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
     public static GameObject joinLobbyButtonTextObj = new GameObject("Join Text", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
     public static GameObject backLobbyButtonTextObj = new GameObject("Back Text", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
+    public static GameObject startGameButtonTextObj = new GameObject("Start Text", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
 
     public static GameObject myHeartsObj = new GameObject("My Hearts", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
     public static GameObject foeHeartsObj = new GameObject("Foe Hearts", new System.Type[] { typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI) });
@@ -108,6 +110,7 @@ public static class CursedUI
         backButtonObj.transform.SetParent(lobbyMenuObj.transform, false);
         lobbyMenuObj.transform.SetParent(MultiplayerCanvas.transform, false);
         hostButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
+        startGameButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
         lobbyButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
         showLobbyButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
         hideLobbyButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
@@ -124,15 +127,12 @@ public static class CursedUI
         joinLobbyButtonTextObj.transform.SetParent(joinLobbyButtonObj.transform, false);
         backLobbyButtonTextObj.transform.SetParent(backButtonObj.transform, false);
         noBossEffectsTextObj.transform.SetParent(bossEffectsToggleObj.transform, false);
+        startGameButtonTextObj.transform.SetParent(startGameButtonObj.transform, false);
         //In-Game UI
         myHeartsObj.transform.SetParent(MultiplayerCanvas.transform, false);
         foeHeartsObj.transform.SetParent(MultiplayerCanvas.transform, false);
         overrideWaitingButtonObj.transform.SetParent(MultiplayerCanvas.transform, false);
         overrideWaitingButtonTextObj.transform.SetParent(overrideWaitingButtonObj.transform, false);
-
-        // Also mark input field text components for persistence
-        GameObject.DontDestroyOnLoad(inputFieldTextObj);
-        GameObject.DontDestroyOnLoad(inputFieldPlaceholderObj);
 
         //Canvas Stuff
         Image canvasImage = MultiplayerCanvas.GetComponent<Image>();
@@ -299,6 +299,22 @@ public static class CursedUI
         if (hostTextRect != null)
         {
             hostTextRect.sizeDelta = new Vector2(300, 150);
+        }
+        RectTransform startButtonRect = startGameButtonObj.GetComponent<RectTransform>();
+        if (startButtonRect != null)
+        {
+            startButtonRect.localPosition = new Vector3(0, -Screen.height / 10, 0);
+            startButtonRect.sizeDelta = new Vector2(300, 150);
+        }
+        Image startButtonImg = startGameButtonObj.GetComponent<Image>();
+        if (startButtonImg != null)
+        {
+            startButtonImg.color = new UnityEngine.Color(0.2f, 0.2f, 0.2f, 1f);
+        }
+        RectTransform startTextRect = startGameButtonTextObj.GetComponent<RectTransform>();
+        if (startTextRect != null)
+        {
+            startTextRect.sizeDelta = new Vector2(300, 150);
         }
         RectTransform lobbyButtonRect = lobbyButtonObj.GetComponent<RectTransform>();
         if (lobbyButtonRect != null)
@@ -475,8 +491,23 @@ public static class CursedUI
             hideLobbyButtonObj.RecursiveSetActive(true);
             lobbyMenuObj.SetActive(true);
             scrollViewObj.SetActive(true);
-            hostButtonObj.SetActive(true);
-            lobbyButtonObj.SetActive(true);
+
+            if(LobbyData.lobbyId == CSteamID.Nil)
+            {
+                hostButtonObj.RecursiveSetActive(true);
+                lobbyButtonObj.RecursiveSetActive(true);
+            }
+            else
+            {
+                lobbyIDBackgroundObj.RecursiveSetActive(true);
+                lobbyIDObj.SetActive(true);
+                backButtonObj.SetActive(true);
+
+                if(LobbyData.playerInfos.FirstOrDefault(p => p.data.amOwner).data?.isHost ?? false)
+                {
+                    startGameButtonObj.RecursiveSetActive(true);
+                }
+            }
         });
         hideLobbyButtonObj.GetComponent<Button>().onClick.AddListener(() =>
         {
@@ -487,6 +518,63 @@ public static class CursedUI
         hostButtonObj.GetComponent<Button>().onClick.AddListener(() =>
         {
             CursedNetworking.HostLobby();
+            hostButtonObj.SetActive(false);
+            lobbyButtonObj.SetActive(false);
+            lobbyIDBackgroundObj.RecursiveSetActive(true);
+            lobbyIDObj.SetActive(true);
+            backButtonObj.SetActive(true);
+        });
+        lobbyButtonObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            hostButtonObj.SetActive(false);
+            lobbyButtonObj.SetActive(false);
+            backButtonObj.SetActive(true);
+            lobbyNameInputFieldObj.RecursiveSetActive(true);
+        });
+        joinLobbyButtonObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            string lobbyCode = inputFieldTextObj.GetComponent<TextMeshProUGUI>().text;
+
+            CursedNetworking.TryJoinLobby();
+        });
+        backButtonObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            RpcCalls.LeaveLobby(SteamFriends.GetPersonaName(), LobbyData.playerInfos.FirstOrDefault(p => p.data.amOwner).data?.isHost == true ? "Host" : "Other");
+
+            HideAllUI();
+
+            hideLobbyButtonObj.RecursiveSetActive(true);
+            lobbyMenuObj.SetActive(true);
+            scrollViewObj.SetActive(true);
+            hostButtonObj.RecursiveSetActive(true);
+            lobbyButtonObj.RecursiveSetActive(true);
+        });
+        startGameButtonObj.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            try
+            {
+                CursedData hostData = LobbyData.playerInfos.FirstOrDefault(p => p.data.isHost).data;
+                CursedData otherData = LobbyData.playerInfos.FirstOrDefault(p => (!p.data.isHost && !p.data.isSpectating) || true).data;
+
+                if (LobbyData.crownLevel == 0) LobbyData.crownLevel = 1;
+
+                if (hostData == null)
+                {
+                    Log.LogWarning("Error: No Host");
+                    return;
+                }
+                if (otherData == null)
+                {
+                    Log.LogWarning("Error: Other Player Doesn't Exist");
+                    return;
+                }
+
+                RpcCalls.StartGame(hostData.ToString(), otherData.ToString(), LobbyData.crownLevel.ToString());
+            }
+            catch(System.Exception e)
+            {
+                Log.LogError(e);
+            }
         });
     }
 
@@ -500,7 +588,7 @@ public static class CursedUI
         }
     }
     
-    [HarmonyPatch(typeof(SaveSlotController), "Awake")]
+    [HarmonyPatch(typeof(MainMenuOptionsController), "Start")]
     public static class ActivateOpenLobbyButton
     {
         public static void Postfix()
@@ -508,10 +596,10 @@ public static class CursedUI
             showLobbyButtonObj.RecursiveSetActive(true);
         }
     }
-
     
+
     //=====================================OTHER========================================
-    static void HideAllUI()
+    public static void HideAllUI()
     {
         foreach (GameObject obj in AllMultiplayerUI)
         {

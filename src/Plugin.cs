@@ -1,12 +1,12 @@
 ﻿global using static Multiplayer.Plugin;
-global using Random = UnityEngine.Random;
 global using static Multiplayer.Plugin.CoroutineHost;
-
+global using Random = UnityEngine.Random;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
-using UnityEngine;
+using Steamworks;
 using System.Reflection;
+using UnityEngine;
 
 namespace Multiplayer;
 
@@ -60,5 +60,11 @@ public class Plugin : BaseUnityPlugin
         {
             Log.LogError(e);
         }
+    }
+    void Update()
+    {
+        SteamAPI.RunCallbacks();
+
+        CursedNetworking.CheckEndGame();
     }
 }

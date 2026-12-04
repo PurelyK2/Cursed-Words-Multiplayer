@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 
 namespace Multiplayer;
@@ -13,6 +14,8 @@ namespace Multiplayer;
 //AI Code, rewrite when I understand more?
 public static class RpcManager
 {
+    public static bool doingRPC;
+
     public static readonly Dictionary<uint, MethodInfo> RegisteredRpcs = new();
     private static readonly Dictionary<MethodBase, uint> MethodToId = new();
 
@@ -29,7 +32,7 @@ public static class RpcManager
         {
             foreach (MethodInfo method in type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
             {
-                var attr = method.GetCustomAttribute<CustomRpcAttribute>();
+                var attr = method.GetCustomAttribute<CursedRPCs>();
                 if (attr == null) continue;
 
                 RegisteredRpcs[attr.RpcId] = method;
@@ -46,12 +49,12 @@ public static class RpcManager
 
         if (!MethodToId.TryGetValue(__originalMethod, out uint rpcId)) return true;
 
-        var attr = __originalMethod.GetCustomAttribute<CustomRpcAttribute>();
+        var attr = __originalMethod.GetCustomAttribute<CursedRPCs>();
 
         if (attr == null) return false;
 
-        CursedNetworking.SendRpcCall(__originalMethod.Name, __args);
+        if (!doingRPC) CursedNetworking.SendRpcCall(rpcId, __args);
 
-        return attr.RunLocally;
+        return doingRPC;
     }
 }
