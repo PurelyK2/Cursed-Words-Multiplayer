@@ -11,7 +11,7 @@ namespace Multiplayer;
 
 public class CursedData
 {
-    public static int MaxHealth = 0;
+    public static int MaxHealth = 3;
 
     //Constant In A Lobby
     public string name = "";
@@ -80,6 +80,10 @@ public static class LobbyData
         data.character = (Character)System.Activator.CreateInstance(Character.GetAllCharacters().FirstOrDefault(c => c.ToString() == stringDatas[2]));
         
         return data;
+    }
+    public static CursedData GetOther()
+    {
+        return playerInfos.FirstOrDefault(p => !p.data.amOwner && !p.data.isSpectating).data;
     }
 }
 

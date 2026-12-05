@@ -55,7 +55,7 @@ public static class RpcCalls
 
         if (newData.isHost)
         {
-            CursedUI.startGameButtonObj.RecursiveSetActive(true);
+            CursedUI.startGameButtonObj.RecursiveSetActive(CursedUI.lobbyIDBackgroundObj.activeSelf);
         }
     }
 
