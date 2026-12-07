@@ -106,6 +106,8 @@ public static class RpcCalls
     [CursedRPCs((uint)MultiplayerRPCs.StartGame)]
     public static void StartGame(string HostData, string OtherData, string crownLevel)
     {
+        BonesBoss.number = 0;
+
         int.TryParse(crownLevel, out int level);
 
         if (level == 0) return;

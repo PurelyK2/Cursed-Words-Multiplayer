@@ -48,7 +48,7 @@ public class Plugin : BaseUnityPlugin
         }
         catch (System.Exception e)
         {
-            Log.LogError(e);
+            Log.LogFatal(e);
         }
 
         try
@@ -58,7 +58,7 @@ public class Plugin : BaseUnityPlugin
         }
         catch (System.Exception e)
         {
-            Log.LogError(e);
+            Log.LogFatal(e);
         }
     }
     void Update()
