@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Multiplayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1c2cd30c20433943640a30f2deb72207f7f6337")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+018c0fb550f43b9559c48fb4c96c79bb8745bb6b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Multiplayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Multiplayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

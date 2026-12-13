@@ -10,6 +10,21 @@ using UnityEngine;
 
 namespace Multiplayer;
 
+/*
+ To Do:
+- Make DLC Bosses
+- Make Bosses Last All Grids
+- Make Bosses Look Like They Win Or Lose Based On Who Won
+- Make Bosses Wait For The Other Player And End At The Same Time
+- Make Win/Loss Work Properly
+- Make Wins And Losses Look Right On The End Game Summary Screen
+- Make Other Players In Lobby Visible To Host And Other Players
+- Remove Exit Game/Restart Button (Or Disable It)
+- Remove Puzzle Grid If In Lobby
+- Make Everything ONLY work if you're in a lobby
+- Make Mod/DLC comparison checks
+ */
+
 [BepInPlugin("Purely_K2.Multiplayer", "Multiplayer Mod", "0.1.0")]
 public class Plugin : BaseUnityPlugin
 {
